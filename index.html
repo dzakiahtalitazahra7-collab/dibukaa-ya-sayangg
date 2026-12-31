@@ -83,80 +83,12 @@
       margin-bottom: 8px;
     }
     .script-greeting { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 26px; color: var(--blue-dark); margin: 4px 0 8px; }
-
-    /* AMPLOP INTERAKTIF */
-    .envelope-stage {
-      display: flex;
-      justify-content: center;
-      margin: 16px 0 10px;
-    }
-    .envelope {
-      position: relative;
-      width: 240px;
-      height: 155px;
-      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
-      border: 2px solid #0284c7;
-      border-radius: 16px;
-      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.22);
+    .envelope-box {
+      font-size: 72px;
+      margin: 12px 0;
       cursor: pointer;
-      overflow: hidden;
-      transition: transform 0.25s ease;
+      user-select: none;
     }
-    .envelope:hover { transform: translateY(-3px); }
-    .envelope-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 92px;
-      background: linear-gradient(135deg, #0ea5e9, #0284c7);
-      clip-path: polygon(0 0, 50% 100%, 100% 0);
-      transform-origin: top center;
-      transition: transform 0.55s ease;
-      z-index: 3;
-    }
-    .envelope.open .envelope-flap {
-      transform: rotateX(180deg);
-    }
-    .envelope-letter {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 10px;
-      height: 118px;
-      background: #ffffff;
-      border: 1px solid #bae6fd;
-      border-radius: 12px;
-      padding: 12px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transform: translateY(28px);
-      transition: transform 0.55s ease 0.15s;
-      z-index: 2;
-    }
-    .envelope.open .envelope-letter {
-      transform: translateY(-16px);
-    }
-    .envelope-seal {
-      position: relative;
-      z-index: 4;
-      margin-top: 66px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 46px;
-      height: 46px;
-      border-radius: 999px;
-      background: #ffffff;
-      border: 2px solid #0284c7;
-      font-size: 22px;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
-      transition: opacity 0.3s ease;
-    }
-    .envelope.open .envelope-seal { opacity: 0; }
-
     .photo { width: 100%; max-height: 340px; object-fit: cover; border-radius: 18px; margin: 12px 0; border: 2px solid #bae6fd; }
     .countdown { background: #e0f2fe; color: var(--blue-dark); padding: 12px 14px; border-radius: 14px; font-weight: 700; font-size: 14px; margin: 10px 0; }
     audio { width: 100%; margin-top: 8px; }
@@ -173,7 +105,7 @@
     .game-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     .game-controls button { margin-top: 0; padding: 10px; font-size: 14px; }
     .letter { text-align: left; line-height: 1.78; font-size: 14.5px; white-space: pre-line; background: #ffffff; border: 1px solid #bae6fd; border-radius: 16px; padding: 16px; }
-    .hidden { display: none !important; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
@@ -184,29 +116,20 @@
       <div class="script-greeting">Haloo duniakuu 💙</div>
       <h2>Masukkan Sandi</h2>
       <p>Salah sandi = dianggap fans gelap.</p>
-      <input id="pass-input" type="tel" inputmode="numeric" placeholder="••••••" maxlength="12" autocomplete="off" />
-      <button id="unlock-btn" type="button">Buka Pintu Surga</button>
-      <button id="hint-btn" type="button" class="ghost">Lupa Sandi? (Minta Petunjuk)</button>
+      <input id="pass-input" type="text" inputmode="numeric" placeholder="••••••" maxlength="12" autocomplete="off" />
+      <button type="button" onclick="cekSandi()">Buka Pintu Surga</button>
+      <button type="button" class="ghost" onclick="tampilHint()">Lupa Sandi? (Minta Petunjuk)</button>
       <div id="error-msg" class="error"></div>
       <div id="hint-msg" class="hint-box"></div>
     </div>
 
-    <!-- 1B. AMPLOP INTERAKTIF -->
+    <!-- 1B. AMPLOP -->
     <div id="envelope-screen" class="card hidden">
       <div class="badge">SANDI DITERIMA • ADA SURAT</div>
       <div class="script-greeting">Buat Ilham 💙</div>
-      <div class="envelope-stage">
-        <div id="envelope-box" class="envelope" role="button" tabindex="0" aria-label="Buka amplop">
-          <div class="envelope-flap"></div>
-          <div class="envelope-letter">
-            <strong style="color:#0369a1;font-size:14px;">💌 Surat dari Araa</strong>
-            <span style="font-size:12px;color:#0c2d48;margin-top:4px;">Siap dibaca...</span>
-          </div>
-          <div class="envelope-seal">💙</div>
-        </div>
-      </div>
-      <p id="envelope-status">Tap amplopnya buat buka surat &amp; kejutan.</p>
-      <button id="open-env-btn" type="button">Buka Amplop</button>
+      <div id="envelope-emoji" class="envelope-box" onclick="bukaAmplop()">✉️</div>
+      <p id="envelope-status">Tap amplopnya atau tombol di bawah buat buka surat.</p>
+      <button type="button" onclick="bukaAmplop()">Buka Amplop</button>
     </div>
 
     <!-- 2. KONTEN UTAMA -->
@@ -239,8 +162,8 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat" dan bahagia selalu, tetap ja
           <h2 class="section-title">Kue Anti-Diet</h2>
           <div id="cake-emoji" class="cake">🎂🕯️</div>
           <p id="cake-text">Make a wish dulu (jangan minta saldo tak terbatas, nanti aku bangkrut).</p>
-          <button id="cake-btn" type="button">Tiup Lilin</button>
-          <button id="crumb-btn" type="button" class="ghost">Cek Remahan Kasur</button>
+          <button id="cake-btn" type="button" onclick="gantiKue()">Tiup Lilin</button>
+          <button type="button" class="ghost" onclick="cekRemahan()">Cek Remahan Kasur</button>
           <p id="crumb-msg" class="hint-box"></p>
         </section>
 
@@ -265,7 +188,7 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat" dan bahagia selalu, tetap ja
             <button id="left-btn" type="button" class="ghost">← Kiri</button>
             <button id="right-btn" type="button" class="ghost">Kanan →</button>
           </div>
-          <button id="start-game-btn" type="button">Mulai Petualangan</button>
+          <button id="start-game-btn" type="button" onclick="mulaiGame()">Mulai Petualangan</button>
           <p id="game-result" style="font-size:13.5px;font-weight:800;color:#0369a1;margin-top:8px;"></p>
         </section>
       </div>
@@ -274,7 +197,7 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat" dan bahagia selalu, tetap ja
 
   <script>
     var SANDI_BENAR = "230526";
-    var roastIdx = 0, hintIdx = 0, envelopeOpening = false;
+    var roastIdx = 0, hintIdx = 0;
     var roasts = [
       "Eits salah! Ngaku, kamu bukan orangnya ya?",
       "Hampir bener... bohong deng, jauh banget.",
@@ -288,46 +211,34 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat" dan bahagia selalu, tetap ja
     ];
 
     function tampilHint() {
-      document.getElementById("hint-msg").textContent = hints[hintIdx % hints.length];
-      hintIdx++;
+      var el = document.getElementById("hint-msg");
+      if (el) { el.textContent = hints[hintIdx % hints.length]; hintIdx++; }
     }
 
     function cekSandi() {
       var input = document.getElementById("pass-input");
-      var val = (input ? input.value : "").replace(/\s+/g, "");
+      var err = document.getElementById("error-msg");
+      var val = (input ? input.value : "").replace(/[^0-9]/g, "");
       if (val === SANDI_BENAR) {
-        document.getElementById("error-msg").textContent = "";
-        document.getElementById("lock-screen").classList.add("hidden");
-        document.getElementById("envelope-screen").classList.remove("hidden");
+        if (err) err.textContent = "";
+        document.getElementById("lock-screen").style.display = "none";
+        document.getElementById("envelope-screen").className = "card";
         try { window.scrollTo(0, 0); } catch (e) {}
       } else {
-        document.getElementById("error-msg").textContent = roasts[roastIdx % roasts.length];
+        if (err) err.textContent = roasts[roastIdx % roasts.length];
         roastIdx++;
       }
     }
 
     function bukaAmplop() {
-      if (envelopeOpening) return;
-      envelopeOpening = true;
-      var box = document.getElementById("envelope-box");
-      var status = document.getElementById("envelope-status");
-      if (box) box.classList.add("open");
-      if (status) status.textContent = "Amplop terbuka... membuka surat buat Ilham 💙";
-      setTimeout(function () {
-        document.getElementById("envelope-screen").classList.add("hidden");
-        document.getElementById("main-content").classList.remove("hidden");
-        try { window.scrollTo(0, 0); } catch (e) {}
-        envelopeOpening = false;
-      }, 650);
+      var em = document.getElementById("envelope-emoji");
+      var st = document.getElementById("envelope-status");
+      if (em) em.textContent = "💌";
+      if (st) st.textContent = "Membuka surat...";
+      document.getElementById("envelope-screen").style.display = "none";
+      document.getElementById("main-content").className = "";
+      try { window.scrollTo(0, 0); } catch (e) {}
     }
-
-    document.getElementById("unlock-btn").addEventListener("click", cekSandi);
-    document.getElementById("hint-btn").addEventListener("click", tampilHint);
-    document.getElementById("open-env-btn").addEventListener("click", bukaAmplop);
-    document.getElementById("envelope-box").addEventListener("click", bukaAmplop);
-    document.getElementById("pass-input").addEventListener("keydown", function (ev) {
-      if (ev.key === "Enter") cekSandi();
-    });
 
     function updateCountdown() {
       var target = new Date("2027-01-07T00:00:00").getTime();
@@ -348,4 +259,120 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat" dan bahagia selalu, tetap ja
       cakeStep = (cakeStep + 1) % 3;
       var e = document.getElementById("cake-emoji"), t = document.getElementById("cake-text"), b = document.getElementById("cake-btn");
       if (cakeStep === 1) { e.textContent = "💨🎂✨"; t.textContent = "Fuuuh! Lilin padam, asapnya wangi banget."; b.textContent = "Potong Kue (Awas Remahan)"; }
-      else if (cakeStep
+      else if (cakeStep === 2) { e.textContent = "🍰🥂💙"; t.textContent = "Potongan paling gede buat kamu, sisanya buat Araa."; b.textContent = "Sulap Lilin Lagi"; }
+      else { e.textContent = "🎂🕯️"; t.textContent = "Make a wish dulu (jangan minta saldo tak terbatas, nanti aku bangkrut)."; b.textContent = "Tiup Lilin"; }
+    }
+
+    var crumbIdx = 0;
+    var crumbLines = [
+      "Terdeteksi 14 remahan di selimut. Kasus ditutup.",
+      "Aman, tapi kucing tetangga mulai melirik.",
+      "Araa sudah mengamankan 1 potong paling tengah."
+    ];
+    function cekRemahan() {
+      document.getElementById("crumb-msg").textContent = crumbLines[crumbIdx % crumbLines.length];
+      crumbIdx++;
+    }
+
+    try {
+      var calGrid = document.getElementById("cal-grid");
+      var days = ["Sn", "Sl", "Rb", "Km", "Jm", "Sb", "Mg"];
+      for (var i = 0; i < days.length; i++) { var h = document.createElement("div"); h.className = "cal-cell cal-head"; h.textContent = days[i]; calGrid.appendChild(h); }
+      for (var j = 0; j < 4; j++) { var empty = document.createElement("div"); empty.className = "cal-cell cal-head"; calGrid.appendChild(empty); }
+      for (var d = 1; d <= 31; d++) { var cell = document.createElement("div"); cell.className = "cal-cell" + (d === 7 ? " cal-target" : ""); cell.textContent = d; calGrid.appendChild(cell); }
+    } catch (e) {}
+
+    var canvas = document.getElementById("gameCanvas");
+    var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+    var moveDir = 0, score = 0, maxHeight = 0, gameRunning = false, rafId = null, bestScore = 0;
+    var player = { x: 180, y: 240, vy: -7.5, r: 16 };
+    var platforms = [], pickups = [];
+
+    function resetGame() {
+      if (!canvas) return;
+      score = 0; maxHeight = 0;
+      player = { x: canvas.width / 2, y: 240, vy: -7.5, r: 16 };
+      platforms = []; pickups = [];
+      for (var i = 0; i < 7; i++) {
+        platforms.push({ x: Math.random() * (canvas.width - 74), y: canvas.height - 40 - i * 48, w: 74, h: 14, rain: i > 1 && Math.random() < 0.18 });
+      }
+      platforms[0].x = canvas.width / 2 - 37; platforms[0].rain = false;
+      document.getElementById("score").textContent = "0";
+      document.getElementById("height").textContent = "0";
+      document.getElementById("game-result").textContent = "";
+    }
+
+    function loop() {
+      if (!gameRunning || !ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      player.x += moveDir * 4.4;
+      if (player.x < -16) player.x = canvas.width + 16;
+      if (player.x > canvas.width + 16) player.x = -16;
+      player.vy += 0.28; player.y += player.vy;
+      if (player.y < 135) {
+        var diff = 135 - player.y; player.y = 135;
+        maxHeight += Math.round(diff / 8);
+        document.getElementById("height").textContent = maxHeight;
+        platforms.forEach(function (p) { p.y += diff; });
+        pickups.forEach(function (pk) { pk.y += diff; });
+      }
+      if (player.vy > 0) {
+        platforms.forEach(function (p) {
+          if (player.x + 10 > p.x && player.x - 10 < p.x + p.w && player.y + 16 >= p.y && player.y + 16 <= p.y + p.h + 8) {
+            if (p.rain) { score = Math.max(0, score - 5); document.getElementById("score").textContent = score; player.vy = -5.5; }
+            else { player.vy = -8.2; }
+          }
+        });
+      }
+      platforms.forEach(function (p) {
+        ctx.fillStyle = p.rain ? "#64748b" : "#ffffff";
+        ctx.fillRect(p.x, p.y, p.w, p.h);
+        if (p.rain) { ctx.font = "12px sans-serif"; ctx.fillText("🌧️", p.x + 28, p.y - 2); }
+      });
+      ctx.font = "20px sans-serif";
+      for (var i = pickups.length - 1; i >= 0; i--) {
+        var pk = pickups[i]; ctx.fillText(pk.emoji, pk.x - 10, pk.y + 8);
+        if (Math.hypot(player.x - pk.x, player.y - pk.y) < 28) { score += pk.pts; document.getElementById("score").textContent = score; pickups.splice(i, 1); }
+        else if (pk.y > canvas.height + 30) { pickups.splice(i, 1); }
+      }
+      for (var k = platforms.length - 1; k >= 0; k--) {
+        if (platforms[k].y > canvas.height + 20) {
+          var topY = Math.min.apply(null, platforms.map(function (x) { return x.y; }));
+          var np = { x: Math.random() * (canvas.width - 74), y: topY - (44 + Math.random() * 14), w: 74, h: 14, rain: Math.random() < 0.2 };
+          platforms[k] = np; score += 1; document.getElementById("score").textContent = score;
+          if (!np.rain && Math.random() <= 0.45) {
+            pickups.push({ x: np.x + 37, y: np.y - 18, emoji: Math.random() > 0.65 ? "🎂" : "💙", pts: Math.random() > 0.65 ? 10 : 5 });
+          }
+        }
+      }
+      ctx.font = "30px sans-serif"; ctx.fillText("🚀", player.x - 15, player.y + 10);
+      if (player.y > canvas.height + 30) {
+        gameRunning = false; cancelAnimationFrame(rafId);
+        document.getElementById("start-game-btn").disabled = false;
+        document.getElementById("start-game-btn").textContent = "Main Lagi 🚀";
+        if (score > bestScore) bestScore = score;
+        document.getElementById("best-score").textContent = bestScore;
+        document.getElementById("game-result").textContent = "Game over! Skor: " + score; return;
+      }
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function mulaiGame() {
+      if (!ctx) return;
+      cancelAnimationFrame(rafId); resetGame(); gameRunning = true;
+      document.getElementById("start-game-btn").disabled = true;
+      document.getElementById("start-game-btn").textContent = "Sedang Meluncur...";
+      rafId = requestAnimationFrame(loop);
+    }
+
+    var lBtn = document.getElementById("left-btn"), rBtn = document.getElementById("right-btn");
+    if (lBtn && rBtn) {
+      lBtn.onpointerdown = function () { moveDir = -1; };
+      lBtn.onpointerup = lBtn.onpointerleave = function () { moveDir = 0; };
+      rBtn.onpointerdown = function () { moveDir = 1; };
+      rBtn.onpointerup = rBtn.onpointerleave = function () { moveDir = 0; };
+    }
+    resetGame();
+  </script>
+</body>
+</html>
