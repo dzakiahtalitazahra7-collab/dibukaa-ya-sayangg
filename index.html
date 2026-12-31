@@ -62,4 +62,208 @@
     }
     button {
       border: 0;
-      background: linear-gradient(135deg, #0ea
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+    }
+    button.ghost { background: #e0f2fe; color: var(--blue-dark); box-shadow: none; font-size: 13px; padding: 9px 12px; }
+    .error { color: #b91c1c; font-size: 14px; min-height: 22px; margin-top: 8px; font-weight: 700; }
+    .hint-box { font-size: 12.5px; color: var(--blue-dark); margin-top: 8px; min-height: 18px; font-style: italic; }
+    .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: var(--blue-dark);
+      border: 1px solid #7dd3fc;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .script-greeting { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 26px; color: var(--blue-dark); margin: 4px 0 8px; }
+    .photo { width: 100%; max-height: 340px; object-fit: cover; border-radius: 18px; margin: 12px 0; border: 2px solid #bae6fd; }
+    .countdown { background: #e0f2fe; color: var(--blue-dark); padding: 12px 14px; border-radius: 14px; font-weight: 700; font-size: 14px; margin: 10px 0; }
+    audio { width: 100%; margin-top: 8px; }
+    .scroll-hint { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--blue-dark); text-decoration: none; font-weight: 700; }
+    .cake { font-size: 70px; line-height: 1.15; margin: 6px 0 8px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 10px; font-size: 12px; }
+    .cal-cell { padding: 8px 0; border-radius: 9px; background: #fff; color: #334155; border: 1px solid #e0f2fe; }
+    .cal-head { font-weight: 700; background: transparent; border: 0; color: var(--blue-dark); }
+    .cal-target { background: var(--blue-main); color: #fff; font-weight: 800; border-color: var(--blue-main); }
+    .hud { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: 12px; font-weight: 800; margin-bottom: 10px; }
+    .hud div { background: #fff; border: 1px solid #bae6fd; border-radius: 10px; padding: 7px 4px; color: var(--blue-dark); }
+    .canvas-container { width: 100%; border-radius: 16px; overflow: hidden; border: 2px dashed #0284c7; background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 60%, #e0f2fe 100%); }
+    canvas { display: block; width: 100%; height: 320px; background: transparent; }
+    .game-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .game-controls button { margin-top: 0; padding: 10px; font-size: 14px; }
+    .letter { text-align: left; line-height: 1.78; font-size: 14.5px; white-space: pre-line; background: #ffffff; border: 1px solid #bae6fd; border-radius: 16px; padding: 16px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- 1. LAYAR SANDI -->
+    <div id="lock-screen" class="card">
+      <div class="badge">HALO SAYANGKU • SURAT MASUK</div>
+      <div class="script-greeting">Haloo duniakuu 💙</div>
+      <h2>Masukkan Sandi</h2>
+      <p>Salah sandi = dianggap fans gelap.</p>
+      <input id="pass-input" type="password" inputmode="numeric" placeholder="••••••" maxlength="12" />
+      <button type="button" onclick="cekSandi()">Buka Pintu Surga</button>
+      <button type="button" class="ghost" onclick="tampilHint()">Lupa Sandi? (Minta Petunjuk)</button>
+      <div id="error-msg" class="error"></div>
+      <div id="hint-msg" class="hint-box"></div>
+    </div>
+
+    <!-- 2. KONTEN UTAMA -->
+    <div id="main-content" class="hidden">
+      <div class="card">
+        <div class="badge">EDISI SPESIAL BIRU LANGIT</div>
+        <h1>Happy Birthday, My Favorite Person</h1>
+        <p>Awas jangan cuma liat fotonya doang, scroll sampe abis.</p>
+        <img src="foto1.jpg" alt="Foto bersama" class="photo" />
+        <div id="countdown" class="countdown">Memuat hitung mundur...</div>
+        <audio controls preload="metadata">
+          <source src="lagu.mp3" type="audio/mpeg" />
+        </audio>
+        <a href="#sec-msg" class="scroll-hint">↓ Baca surat dari Araa</a>
+      </div>
+
+      <div class="stack">
+        <section id="sec-msg" class="section">
+          <h2 class="section-title">Surat Panjang dari Araa</h2>
+          <div class="letter">sayanggggggg, selamat ulang tahunnnn cintakuuu, manusia favorit araaaaaa 🤍🎂 panjang umurr yaaa sayanggg, semoga di usia ilham yangg baru ini,ilham selalu diberikan kesehatan, kebahagiaan, ketenangan, dan banyak hal baik yang datang ke hidup kamuu yaa.
+
+araa happy bangettt tauu soalnyaa dii usia ilham yang baruu ini araa masih ada di samping ilham, masih bisa nemenin ilhamm, dan semoga araa bisa terus bareng sama ilhamm di usia-usia berikutnyaaaa. araa nggak tahu nanti perjalanan kita bakal gimanaa , tapi selama masih diberi kesempatan, araa selalu berusaha ada buat ilhamm dann terus dukungg ilhamm.
+
+jangan terlalu sering maksainn dirii ya sayangg, jangan lupa makan dan istirahat yang cukup. semoga semua impian yang ilhamm usahainn satu per satu bisa tercapai, dan rezeki ilham dilancarkan. makasih ya sudah hadir di hidup araa, udaa sabarr banget sama araa yang banyak tingkahh hehe... araa bersyukur banget bisa kenalll sama ilhamm.
+
+sekali lagi selamat ulang tahunnnn sayanggg, sehat" dan bahagia selalu, tetap jadi ilhamm yang araa kenal . araa sayanggg banget sama ilham, dan semoga di setiap ulang tahun ilhamm berikutnya nantii, araa masih bisaa jadi orang yang bakalan bilang: “selamat ulang tahun, sayanggg, aku masih di sini dan aku masih memilih kamu.” 🤍🌷💖</div>
+        </section>
+
+        <section id="sec-cake" class="section">
+          <h2 class="section-title">Kue Anti-Diet</h2>
+          <div id="cake-emoji" class="cake">🎂🕯️</div>
+          <p id="cake-text">Make a wish dulu (jangan minta saldo tak terbatas, nanti aku bangkrut).</p>
+          <button id="cake-btn" type="button" onclick="gantiKue()">Tiup Lilin</button>
+          <button type="button" class="ghost" onclick="cekRemahan()">Cek Remahan Kasur</button>
+          <p id="crumb-msg" class="hint-box"></p>
+        </section>
+
+        <section id="sec-cal" class="section">
+          <h2 class="section-title">Kalender — Januari 2027</h2>
+          <div class="cal-grid" id="cal-grid"></div>
+          <p style="font-size:12.5px;margin-top:10px;">Tanggal <strong>7</strong> = <strong>HARI KERAMAT</strong> (wajib traktir senyum &amp; es kopi).</p>
+        </section>
+
+        <section id="sec-game" class="section">
+          <h2 class="section-title">Mini Game: Jumper Langit 🚀</h2>
+          <p style="font-size:12.5px;">Pakai tombol kiri-kanan buat lompat ke awan! Ambil 💙 (+5) &amp; 🎂 (+10), hindari 🌧️ &amp; jatuh!</p>
+          <div class="hud">
+            <div>Skor: <span id="score">0</span></div>
+            <div>Tinggi: <span id="height">0</span>m</div>
+            <div>Best: <span id="best-score">0</span></div>
+          </div>
+          <div class="canvas-container">
+            <canvas id="gameCanvas" width="360" height="320"></canvas>
+          </div>
+          <div class="game-controls">
+            <button id="left-btn" type="button" class="ghost">← Kiri</button>
+            <button id="right-btn" type="button" class="ghost">Kanan →</button>
+          </div>
+          <button id="start-game-btn" type="button" onclick="mulaiGame()">Mulai Petualangan</button>
+          <p id="game-result" style="font-size:13.5px;font-weight:800;color:#0369a1;margin-top:8px;"></p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var SANDI_BENAR = "230526";
+    var roastIdx = 0, hintIdx = 0;
+    var roasts = [
+      "Eits salah! Ngaku, kamu bukan orangnya ya?",
+      "Hampir bener... bohong deng, jauh banget.",
+      "Coba ingat tanggal penting, jangan asal pencet 🙃",
+      "Satpam bilang: balik kanan, masukin sandi yang bener!"
+    ];
+    var hints = [
+      "Petunjuk: 6 angka, bukan tanggal jadian sama mantan.",
+      "Petunjuk: tanya Araa sambil kasih es krim.",
+      "Petunjuk: 23... 05... lanjutin sendiri dong bos."
+    ];
+
+    function tampilHint() {
+      document.getElementById("hint-msg").textContent = hints[hintIdx % hints.length];
+      hintIdx++;
+    }
+
+    function cekSandi() {
+      var val = document.getElementById("pass-input").value.trim();
+      if (val === SANDI_BENAR) {
+        document.getElementById("lock-screen").classList.add("hidden");
+        document.getElementById("main-content").classList.remove("hidden");
+        try { window.scrollTo(0, 0); } catch (e) {}
+      } else {
+        document.getElementById("error-msg").textContent = roasts[roastIdx % roasts.length];
+        roastIdx++;
+      }
+    }
+
+    function updateCountdown() {
+      var target = new Date("2027-01-07T00:00:00").getTime();
+      var diff = target - Date.now();
+      var el = document.getElementById("countdown");
+      if (!el) return;
+      if (diff <= 0) { el.textContent = "Hari ini 7 Januari 2027 — waktunya rayain & tagih traktiran!"; return; }
+      var hari = Math.floor(diff / (1000 * 60 * 60 * 24));
+      var jam = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      var menit = Math.floor((diff / (1000 * 60)) % 60);
+      el.textContent = "Menuju 7 Jan 2027: " + hari + " hari " + jam + " jam " + menit + " menit (sabar ya bos)";
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
+
+    var cakeStep = 0;
+    function gantiKue() {
+      cakeStep = (cakeStep + 1) % 3;
+      var e = document.getElementById("cake-emoji"), t = document.getElementById("cake-text"), b = document.getElementById("cake-btn");
+      if (cakeStep === 1) { e.textContent = "💨🎂✨"; t.textContent = "Fuuuh! Lilin padam, asapnya wangi banget."; b.textContent = "Potong Kue (Awas Remahan)"; }
+      else if (cakeStep === 2) { e.textContent = "🍰🥂💙"; t.textContent = "Potongan paling gede buat kamu, sisanya buat Araa."; b.textContent = "Sulap Lilin Lagi"; }
+      else { e.textContent = "🎂🕯️"; t.textContent = "Make a wish dulu (jangan minta saldo tak terbatas, nanti aku bangkrut)."; b.textContent = "Tiup Lilin"; }
+    }
+
+    var crumbIdx = 0;
+    var crumbLines = [
+      "Terdeteksi 14 remahan di selimut. Kasus ditutup.",
+      "Aman, tapi kucing tetangga mulai melirik.",
+      "Araa sudah mengamankan 1 potong paling tengah."
+    ];
+    function cekRemahan() {
+      document.getElementById("crumb-msg").textContent = crumbLines[crumbIdx % crumbLines.length];
+      crumbIdx++;
+    }
+
+    try {
+      var calGrid = document.getElementById("cal-grid");
+      var days = ["Sn", "Sl", "Rb", "Km", "Jm", "Sb", "Mg"];
+      for (var i = 0; i < days.length; i++) { var h = document.createElement("div"); h.className = "cal-cell cal-head"; h.textContent = days[i]; calGrid.appendChild(h); }
+      for (var j = 0; j < 4; j++) { var empty = document.createElement("div"); empty.className = "cal-cell cal-head"; calGrid.appendChild(empty); }
+      for (var d = 1; d <= 31; d++) { var cell = document.createElement("div"); cell.className = "cal-cell" + (d === 7 ? " cal-target" : ""); cell.textContent = d; calGrid.appendChild(cell); }
+    } catch (e) {}
+
+    var canvas = document.getElementById("gameCanvas");
+    var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+    var moveDir = 0, score = 0, maxHeight = 0, gameRunning = false, rafId = null;
+    var bestScore = 0;
+    try { bestScore = Number(localStorage.getItem("ilham_best_jumper") || 0); } catch (e) {}
+    document.getElementById("best-score").textContent = bestScore;
+    var player = { x: 180, y: 240, vy: -7.5, r: 16 };
+    var platforms = [], pickups = [];
+
+    function resetGame() {
+      if (!canvas) return;
+      score = 0; maxHeight = 0;
+      player = { x: canvas.
