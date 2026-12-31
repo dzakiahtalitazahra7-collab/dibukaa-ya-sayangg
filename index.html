@@ -6,8 +6,8 @@
   <title>Untuk Ilham</title>
   <style>
     :root {
-      --sky-top: #7dd3fc;
-      --sky-mid: #e0f2fe;
+      --sky-top: #38bdf8;
+      --sky-mid: #bae6fd;
       --sky-soft: #f0f9ff;
       --blue-main: #0284c7;
       --blue-dark: #0369a1;
@@ -21,7 +21,7 @@
       background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-soft) 100%);
       color: var(--ink);
       min-height: 100vh;
-      padding: 20px 14px 48px;
+      padding: 20px 14px 64px;
     }
     .wrap {
       width: 100%;
@@ -29,11 +29,11 @@
       margin: 0 auto;
     }
     .card {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid #bae6fd;
       border-radius: 24px;
       padding: 22px;
-      box-shadow: 0 14px 34px rgba(3, 105, 161, 0.16);
+      box-shadow: 0 14px 34px rgba(3, 105, 161, 0.2);
       text-align: center;
     }
     .stack {
@@ -52,7 +52,7 @@
     .section-title {
       margin: 0 0 10px;
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--blue-dark);
     }
     h1 {
@@ -90,15 +90,49 @@
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
     }
+    button.ghost {
+      background: #e0f2fe;
+      color: var(--blue-dark);
+      box-shadow: none;
+      font-size: 13px;
+      padding: 9px 12px;
+    }
     button:active { transform: scale(0.98); }
     button:disabled { opacity: 0.65; cursor: not-allowed; }
+    .shake { animation: shake 0.34s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-1deg); }
+      40% { transform: translateX(8px) rotate(1deg); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
     .error {
       color: #b91c1c;
       font-size: 14px;
-      min-height: 20px;
+      min-height: 22px;
       margin-top: 8px;
+      font-weight: 700;
+    }
+    .hint-box {
+      font-size: 12.5px;
+      color: var(--blue-dark);
+      margin-top: 8px;
+      min-height: 18px;
+      font-style: italic;
     }
     .hidden { display: none; }
+    .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: var(--blue-dark);
+      border: 1px solid #7dd3fc;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
     .photo {
       width: 100%;
       max-height: 340px;
@@ -126,15 +160,15 @@
       font-size: 13px;
       color: var(--blue-dark);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
     }
     .cake {
-      font-size: 68px;
+      font-size: 70px;
       line-height: 1.15;
       margin: 6px 0 8px;
       transition: transform 0.25s ease;
     }
-    .cake.pop { transform: scale(1.16); }
+    .cake.pop { transform: scale(1.2) rotate(-4deg); }
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -158,57 +192,58 @@
     .cal-target {
       background: var(--blue-main);
       color: #fff;
-      font-weight: 700;
+      font-weight: 800;
       border-color: var(--blue-main);
     }
     .hud {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
       margin-bottom: 10px;
     }
     .hud div {
       background: #fff;
       border: 1px solid #bae6fd;
       border-radius: 10px;
-      padding: 7px 6px;
+      padding: 7px 4px;
       color: var(--blue-dark);
     }
     .arena {
       position: relative;
-      height: 240px;
-      background: linear-gradient(180deg, #e0f2fe 0%, #ffffff 100%);
-      border: 2px dashed #38bdf8;
+      height: 255px;
+      background: linear-gradient(180deg, #7dd3fc 0%, #e0f2fe 55%, #ffffff 100%);
+      border: 2px dashed #0284c7;
       border-radius: 16px;
       overflow: hidden;
     }
     .target-btn {
       position: absolute;
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       margin: 0;
       padding: 0;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       border: 2px solid #7dd3fc;
-      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.2);
-      font-size: 25px;
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.24);
+      font-size: 26px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .pop-tag {
       position: absolute;
-      font-weight: 800;
-      font-size: 15px;
+      font-weight: 900;
+      font-size: 14px;
       pointer-events: none;
-      animation: floatUp 0.65s ease forwards;
+      animation: floatUp 0.75s ease forwards;
+      text-shadow: 0 1px 0 #fff;
     }
     @keyframes floatUp {
       0% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 0; transform: translateY(-28px); }
+      100% { opacity: 0; transform: translateY(-34px); }
     }
     .letter {
       text-align: left;
@@ -225,54 +260,61 @@
 <body>
   <div class="wrap">
     <div id="lock-screen" class="card">
+      <div class="badge">POS KEAMANAN BUCIN LEVEL MAX</div>
       <h2>Masukkan Sandi</h2>
-      <p>Khusus buat Ilham.</p>
+      <p>Salah sandi = dianggap fans gelap Ilham.</p>
       <input id="pass-input" type="password" inputmode="numeric" placeholder="••••••" maxlength="12" />
-      <button id="unlock-btn" type="button">Buka</button>
+      <button id="unlock-btn" type="button">Buka Pintu Surga</button>
+      <button id="hint-btn" type="button" class="ghost">Lupa Sandi? (Minta Petunjuk)</button>
       <div id="error-msg" class="error"></div>
+      <div id="hint-msg" class="hint-box"></div>
     </div>
 
     <div id="main-content" class="hidden">
       <div class="card">
+        <div class="badge">EDISI SPESIAL BIRU LANGIT</div>
         <h1>Happy Birthday, Ilham</h1>
-        <p>Gulir ke bawah buat kue, kalender, game, dan surat dari Araa.</p>
+        <p>Awas jangan cuma liat fotonya doang, scroll sampe abis.</p>
         <img src="foto1.jpg" alt="Foto Ilham dan Araa" class="photo" />
         <div id="countdown" class="countdown">Memuat hitung mundur...</div>
         <audio controls preload="metadata">
           <source src="lagu.mp3" type="audio/mpeg" />
         </audio>
-        <a href="#sec-cake" class="scroll-hint">↓ Scroll ke bawah</a>
+        <a href="#sec-cake" class="scroll-hint">↓ Scroll ke bawah, jangan malas</a>
       </div>
 
       <div class="stack">
         <section id="sec-cake" class="section">
-          <h2 class="section-title">Kue Ulang Tahun</h2>
+          <h2 class="section-title">Kue Anti-Diet</h2>
           <div id="cake-emoji" class="cake">🎂🕯️</div>
-          <p id="cake-text">Tekan tombol di bawah buat tiup lilin &amp; potong kue.</p>
+          <p id="cake-text">Make a wish dulu (jangan minta saldo tak terbatas, nanti aku bangkrut).</p>
           <button id="cake-btn" type="button">Tiup Lilin</button>
+          <button id="crumb-btn" type="button" class="ghost">Cek Remahan Kasur</button>
+          <p id="crumb-msg" class="hint-box"></p>
         </section>
 
         <section id="sec-cal" class="section">
           <h2 class="section-title">Kalender — Januari 2027</h2>
           <div class="cal-grid" id="cal-grid"></div>
-          <p style="font-size:12.5px;margin-top:10px;">Tanggal <strong>7</strong> ditandai khusus buat kamu.</p>
+          <p style="font-size:12.5px;margin-top:10px;">Tanggal <strong>7</strong> = <strong>HARI KERAMAT</strong> (wajib traktir senyum &amp; es kopi).</p>
         </section>
 
         <section id="sec-game" class="section">
-          <h2 class="section-title">Mini Game: Kejar Hati Biru</h2>
-          <p style="font-size:13px;">Tap 💙 (+1) &amp; 💛 (+2), hindari 🌧️ (-1) sebelum waktu habis!</p>
+          <h2 class="section-title">Mini Game: Kejar Hati Biru (Mode Rusuh+)</h2>
+          <p style="font-size:12.5px;">Tap 💙 (+1), 💛 (+2), hindari 🌧️ (-1), 🤡 (WKWK), &amp; adu nasib 🌭 (+3 atau -2)!</p>
           <div class="hud">
             <div>Skor: <span id="score">0</span></div>
+            <div>Combo: <span id="combo">0</span>x</div>
             <div>Waktu: <span id="time-left">15</span>s</div>
             <div>Best: <span id="best-score">0</span></div>
           </div>
           <div class="arena" id="arena"></div>
           <button id="start-game-btn" type="button">Mulai Game (15 Detik)</button>
-          <p id="game-result" style="font-size:13.5px;font-weight:700;color:#0369a1;margin-top:8px;"></p>
+          <p id="game-result" style="font-size:13.5px;font-weight:800;color:#0369a1;margin-top:8px;"></p>
         </section>
 
         <section id="sec-msg" class="section">
-          <h2 class="section-title">Pesan dari Araa</h2>
+          <h2 class="section-title">Surat Panjang dari Araa</h2>
           <div class="letter">sayanggggggg, selamat ulang tahunnnn cintakuuu, manusia favorit akuuu 🤍🎂 panjang umurr yaaa sayanggg, semoga di usia barumu ini kamu selalu diberikan kesehatan, kebahagiaan, ketenangan, dan banyak hal baik yang datang ke hidup kamuuu.
 
 aku happy bangettt karena di angka baru usia kamu ini aku masih ada di samping kamu, masih bisa nemenin kamu, dan semoga aku bisa terus membersamai kamu di usia-usia berikutnyaaaa. aku nggak tahu nanti perjalanan kita akan seperti apa, tapi selama masih diberi kesempatan, aku akan selalu berusaha ada buat kamuuu—mendukung kamu, dengerin keluh kesah kamu, dan nemenin kamu di saat senang maupun saat lagi capek dan berat.
@@ -293,14 +335,59 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat dan bahagia selalu, tetap jad
     const mainContent = document.getElementById("main-content");
     const input = document.getElementById("pass-input");
     const btn = document.getElementById("unlock-btn");
+    const hintBtn = document.getElementById("hint-btn");
     const err = document.getElementById("error-msg");
+    const hintMsg = document.getElementById("hint-msg");
+
+    const roasts = [
+      "Eits salah! Ngaku, kamu bukan Ilham ya?",
+      "Hampir bener... bohong deng, jauh banget.",
+      "Coba ingat tanggal penting, jangan asal pencet 🙃",
+      "Satpam bilang: balik kanan, masukin sandi yang bener!",
+      "Waduh, PIN ATM kamu aja kali yang dimasukin?"
+    ];
+    const hints = [
+      "Petunjuk: 6 angka, bukan tanggal jadian sama mantan.",
+      "Petunjuk: tanya Araa sambil kasih es krim.",
+      "Petunjuk: 23... 05... lanjutin sendiri dong bos."
+    ];
+    let roastIdx = 0;
+    let hintIdx = 0;
+
+    function beep(freq = 520, duration = 0.08) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = freq;
+        gain.gain.value = 0.06;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    hintBtn.addEventListener("click", () => {
+      hintMsg.textContent = hints[hintIdx % hints.length];
+      hintIdx += 1;
+    });
 
     function cekSandi() {
       if (input.value.trim() === SANDI_BENAR) {
+        beep(780, 0.14);
         lockScreen.classList.add("hidden");
         mainContent.classList.remove("hidden");
       } else {
-        err.textContent = "Sandinya belum tepat, coba lagi ya.";
+        beep(210, 0.14);
+        err.textContent = roasts[roastIdx % roasts.length];
+        roastIdx += 1;
+        lockScreen.classList.remove("shake");
+        void lockScreen.offsetWidth;
+        lockScreen.classList.add("shake");
       }
     }
     btn.addEventListener("click", cekSandi);
@@ -310,13 +397,13 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat dan bahagia selalu, tetap jad
       const diff = TARGET - Date.now();
       const el = document.getElementById("countdown");
       if (diff <= 0) {
-        el.textContent = "Hari ini 7 Januari 2027 — waktunya rayain!";
+        el.textContent = "Hari ini 7 Januari 2027 — waktunya rayain & tagih traktiran!";
         return;
       }
       const hari = Math.floor(diff / (1000 * 60 * 60 * 24));
       const jam = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const menit = Math.floor((diff / (1000 * 60)) % 60);
-      el.textContent = `Menuju 7 Jan 2027: ${hari} hari ${jam} jam ${menit} menit`;
+      el.textContent = `Menuju 7 Jan 2027: ${hari} hari ${jam} jam ${menit} menit (sabar ya bos)`;
     }
     updateCountdown();
     setInterval(updateCountdown, 60000);
@@ -326,23 +413,38 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat dan bahagia selalu, tetap jad
     const cakeEmoji = document.getElementById("cake-emoji");
     const cakeText = document.getElementById("cake-text");
     const cakeBtn = document.getElementById("cake-btn");
+    const crumbBtn = document.getElementById("crumb-btn");
+    const crumbMsg = document.getElementById("crumb-msg");
+    const crumbLines = [
+      "Terdeteksi 14 remahan di selimut. Kasus ditutup.",
+      "Aman, tapi kucing tetangga mulai melirik.",
+      "Araa sudah mengamankan 1 potong paling tengah."
+    ];
+    let crumbIdx = 0;
+
     cakeBtn.addEventListener("click", () => {
       cakeStep = (cakeStep + 1) % 3;
       cakeEmoji.classList.add("pop");
+      beep(620 + cakeStep * 120, 0.09);
       setTimeout(() => cakeEmoji.classList.remove("pop"), 260);
       if (cakeStep === 1) {
-        cakeEmoji.textContent = "🎉🎂✨";
-        cakeText.textContent = "Lilinnya sudah mati! Sekarang potong kuenya.";
-        cakeBtn.textContent = "Potong Kue";
+        cakeEmoji.textContent = "💨🎂✨";
+        cakeText.textContent = "Fuuuh! Lilin padam, asapnya wangi banget.";
+        cakeBtn.textContent = "Potong Kue (Awas Remahan)";
       } else if (cakeStep === 2) {
         cakeEmoji.textContent = "🍰🥂💙";
-        cakeText.textContent = "Selamat menikmati kuenya, Ilham!";
-        cakeBtn.textContent = "Pasang Lilin Lagi";
+        cakeText.textContent = "Potongan paling gede buat Ilham, sisanya buat Araa.";
+        cakeBtn.textContent = "Sulap Lilin Lagi";
       } else {
         cakeEmoji.textContent = "🎂🕯️";
-        cakeText.textContent = "Tekan tombol di bawah buat tiup lilin & potong kue.";
+        cakeText.textContent = "Make a wish dulu (jangan minta saldo tak terbatas, nanti aku bangkrut).";
         cakeBtn.textContent = "Tiup Lilin";
       }
+    });
+
+    crumbBtn.addEventListener("click", () => {
+      crumbMsg.textContent = crumbLines[crumbIdx % crumbLines.length];
+      crumbIdx += 1;
     });
 
     // Calendar Jan 2027 (Jan 1, 2027 is Friday -> 4 empty cells before Friday in Mon-Sun grid)
@@ -365,9 +467,10 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat dan bahagia selalu, tetap jad
       calGrid.appendChild(el);
     }
 
-    // Mini game: Kejar Hati Biru
+    // Mini game: Kejar Hati Biru (Mode Rusuh+)
     const arena = document.getElementById("arena");
     const scoreEl = document.getElementById("score");
+    const comboEl = document.getElementById("combo");
     const timeEl = document.getElementById("time-left");
     const bestEl = document.getElementById("best-score");
     const startGameBtn = document.getElementById("start-game-btn");
@@ -377,6 +480,7 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat dan bahagia selalu, tetap jad
     bestEl.textContent = bestScore;
 
     let score = 0;
+    let combo = 0;
     let timeLeft = 15;
     let gameActive = false;
     let spawnTimer = null;
@@ -390,29 +494,45 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat dan bahagia selalu, tetap jad
       tag.style.top = y + "px";
       tag.style.color = color;
       arena.appendChild(tag);
-      setTimeout(() => tag.remove(), 650);
+      setTimeout(() => tag.remove(), 750);
     }
 
     function spawnTargets() {
       if (!gameActive) return;
       arena.innerHTML = "";
 
-      const count = 2 + Math.floor(Math.random() * 2);
+      const count = 3 + Math.floor(Math.random() * 2);
       for (let i = 0; i < count; i++) {
         const r = Math.random();
         let type = "blue";
         let emoji = "💙";
         let delta = 1;
+        let label = "+1";
         let color = "#0284c7";
-        if (r > 0.8) {
+
+        if (r > 0.88) {
+          type = "sosis";
+          emoji = "🌭";
+          delta = Math.random() > 0.45 ? 3 : -2;
+          label = delta > 0 ? "+3!" : "-2!";
+          color = delta > 0 ? "#0369a1" : "#b91c1c";
+        } else if (r > 0.75) {
           type = "rain";
           emoji = "🌧️";
           delta = -1;
+          label = "-1";
           color = "#b91c1c";
-        } else if (r > 0.6) {
+        } else if (r > 0.63) {
+          type = "clown";
+          emoji = "🤡";
+          delta = 0;
+          label = "WKWK";
+          color = "#0369a1";
+        } else if (r > 0.44) {
           type = "gold";
           emoji = "💛";
           delta = 2;
+          label = "+2";
           color = "#d97706";
         }
 
@@ -421,8 +541,8 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat dan bahagia selalu, tetap jad
         b.className = "target-btn";
         b.textContent = emoji;
 
-        const maxX = Math.max(0, arena.clientWidth - 54);
-        const maxY = Math.max(0, arena.clientHeight - 54);
+        const maxX = Math.max(0, arena.clientWidth - 56);
+        const maxY = Math.max(0, arena.clientHeight - 56);
         const x = Math.floor(Math.random() * maxX);
         const y = Math.floor(Math.random() * maxY);
         b.style.left = x + "px";
@@ -430,9 +550,22 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat dan bahagia selalu, tetap jad
 
         b.addEventListener("click", () => {
           if (!gameActive) return;
-          score = Math.max(0, score + delta);
-          scoreEl.textContent = score;
-          showPopTag(x + 12, y - 6, delta > 0 ? `+${delta}` : `${delta}`, color);
+          if (delta > 0) {
+            combo += 1;
+            const bonus = combo >= 4 ? 1 : 0;
+            score += delta + bonus;
+            label = bonus > 0 ? `${label}🔥` : label;
+            beep(660 + Math.min(combo, 6) * 50, 0.06);
+          } else if (delta < 0) {
+            combo = 0;
+            score = Math.max(0, score + delta);
+            beep(220, 0.1);
+          } else {
+            beep(440, 0.05);
+          }
+          scoreEl.textContent = String(score);
+          comboEl.textContent = String(combo);
+          showPopTag(x + 4, y - 8, label, color);
           b.remove();
           if (type !== "rain" && arena.querySelectorAll(".target-btn").length === 0) {
             spawnTargets();
@@ -450,29 +583,36 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat dan bahagia selalu, tetap jad
       if (score > bestScore) {
         bestScore = score;
         localStorage.setItem("ilham_best_blue_game", String(bestScore));
-        bestEl.textContent = bestScore;
+        bestEl.textContent = String(bestScore);
       }
       startGameBtn.disabled = false;
-      startGameBtn.textContent = "Main Lagi";
-      const bonus = score >= 12 ? "Juara! Bonus peluk & cium buat Ilham 💙" : score >= 6 ? "Keren! Kamu dapat bonus peluk 🎉" : "Coba lagi, kejar 💙 & 💛 ya!";
-      resultEl.textContent = `Skor akhir: ${score} — ${bonus}`;
+      startGameBtn.textContent = "Main Lagi (Buktikan!)";
+
+      let rank = "Bocil Tap";
+      if (score >= 20) rank = "Dewa Bucin Biru Langit 💙";
+      else if (score >= 12) rank = "Sultan Peluk & Cium Araa";
+      else if (score >= 6) rank = "Atlet Hati Biru Nasional";
+
+      resultEl.textContent = `Skor: ${score} — Gelar: ${rank}`;
     }
 
     startGameBtn.addEventListener("click", () => {
       score = 0;
+      combo = 0;
       timeLeft = 15;
       gameActive = true;
       scoreEl.textContent = "0";
+      comboEl.textContent = "0";
       timeEl.textContent = "15";
       resultEl.textContent = "";
       startGameBtn.disabled = true;
-      startGameBtn.textContent = "Sedang Main...";
+      startGameBtn.textContent = "Sedang Rusuh...";
 
       clearInterval(spawnTimer);
       clearInterval(clockTimer);
       spawnTargets();
 
-      spawnTimer = setInterval(spawnTargets, 950);
+      spawnTimer = setInterval(spawnTargets, 760);
       clockTimer = setInterval(() => {
         timeLeft -= 1;
         timeEl.textContent = String(timeLeft);
