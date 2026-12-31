@@ -44,14 +44,13 @@
     h1 { margin: 0 0 6px; font-size: 25px; color: var(--blue-dark); }
     h2 { margin: 0 0 6px; color: var(--blue-dark); }
     p { margin: 6px 0; line-height: 1.55; }
-    input, button, .btn-link {
+    input, button {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
       font-size: 15px;
       margin-top: 10px;
       display: block;
-      text-decoration: none;
     }
     input {
       border: 1px solid #7dd3fc;
@@ -60,13 +59,14 @@
       text-align: center;
       letter-spacing: 3px;
     }
-    button, .btn-link {
+    button {
       border: 0;
       background: linear-gradient(135deg, #0ea5e9, #0284c7);
       color: #fff;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+      -webkit-tap-highlight-color: transparent;
     }
     button.ghost { background: #e0f2fe; color: var(--blue-dark); box-shadow: none; font-size: 13px; padding: 9px 12px; }
     .error { color: #b91c1c; font-size: 14px; min-height: 22px; margin-top: 8px; font-weight: 700; }
@@ -90,11 +90,12 @@
       margin: 14px auto 0;
       width: 88%;
     }
-    .envelope-box {
+    .envelope-btn {
       position: relative;
       width: 240px;
       height: 155px;
       margin: -6px auto 12px;
+      padding: 0;
       border-radius: 18px;
       background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
       border: 2px solid #e0f2fe;
@@ -104,8 +105,6 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      color: #fff;
-      font-weight: 800;
     }
     .seal {
       width: 44px;
@@ -117,7 +116,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      pointer-events: none;
     }
+    .env-label { font-size: 13px; font-weight: 800; color: #fff; pointer-events: none; }
     .script-greeting { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 26px; color: var(--blue-dark); margin: 4px 0 8px; }
     .photo { width: 100%; max-height: 340px; object-fit: cover; border-radius: 18px; margin: 12px 0; border: 2px solid #bae6fd; }
     .countdown { background: #e0f2fe; color: var(--blue-dark); padding: 12px 14px; border-radius: 14px; font-weight: 700; font-size: 14px; margin: 10px 0; }
@@ -135,33 +136,27 @@
     .game-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     .game-controls button { margin-top: 0; padding: 10px; font-size: 14px; }
     .letter { text-align: left; line-height: 1.78; font-size: 14.5px; white-space: pre-line; background: #ffffff; border: 1px solid #bae6fd; border-radius: 16px; padding: 16px; }
-
-    /* Toggle CSS murni */
-    #open-toggle { display: none; }
-    #open-toggle:checked ~ #envelope-screen { display: none; }
-    #open-toggle:checked ~ #lock-screen { display: block; }
+    #lock-screen, #main-content { display: none; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <input id="open-toggle" type="checkbox" />
-
     <!-- 1. AMPLOP PEMBUKA -->
     <div id="envelope-screen" class="card">
       <div class="badge">SURAT MASUK</div>
       <h1>HALO SAYANGKU</h1>
       <div class="slot"></div>
-      <label for="open-toggle" class="envelope-box" style="cursor:pointer;">
+      <button type="button" class="envelope-btn" onclick="keLayarSandi()">
         <span class="seal">💙</span>
-        <span>Ketuk Buka Surat</span>
-      </label>
+        <span class="env-label">Ketuk Buka Surat</span>
+      </button>
       <div class="script-greeting">Haloo duniakuu</div>
       <p style="font-size:13px;">Ada amplop biru langit khusus buat kamu.</p>
-      <label for="open-toggle" class="btn-link">Lanjut ke Layar Sandi →</label>
+      <button type="button" class="ghost" onclick="keLayarSandi()">Lanjut ke Layar Sandi →</button>
     </div>
 
     <!-- 2. LAYAR SANDI -->
-    <div id="lock-screen" class="card" style="display:none;">
+    <div id="lock-screen" class="card">
       <div class="badge">POS KEAMANAN BUCIN LEVEL MAX</div>
       <h2>Masukkan Sandi</h2>
       <p>Salah sandi = dianggap fans gelap.</p>
@@ -173,7 +168,7 @@
     </div>
 
     <!-- 3. KONTEN UTAMA -->
-    <div id="main-content" style="display:none;">
+    <div id="main-content">
       <div class="card">
         <div class="badge">EDISI SPESIAL BIRU LANGIT</div>
         <h1>Happy Birthday, My Favorite Person</h1>
@@ -236,6 +231,16 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat" dan bahagia selalu, tetap ja
   </div>
 
   <script>
+    function keLayarSandi() {
+      var env = document.getElementById("envelope-screen");
+      var lock = document.getElementById("lock-screen");
+      var main = document.getElementById("main-content");
+      if (env) env.style.display = "none";
+      if (main) main.style.display = "none";
+      if (lock) lock.style.display = "block";
+      try { window.scrollTo(0, 0); } catch (e) {}
+    }
+
     var SANDI_BENAR = "230526";
     var roastIdx = 0, hintIdx = 0;
     var roasts = [
@@ -260,7 +265,7 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat" dan bahagia selalu, tetap ja
       if (val === SANDI_BENAR) {
         document.getElementById("lock-screen").style.display = "none";
         document.getElementById("main-content").style.display = "block";
-        window.scrollTo(0, 0);
+        try { window.scrollTo(0, 0); } catch (e) {}
       } else {
         document.getElementById("error-msg").textContent = roasts[roastIdx % roasts.length];
         roastIdx++;
@@ -301,21 +306,25 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat" dan bahagia selalu, tetap ja
       crumbIdx++;
     }
 
-    var calGrid = document.getElementById("cal-grid");
-    var days = ["Sn", "Sl", "Rb", "Km", "Jm", "Sb", "Mg"];
-    for (var i = 0; i < days.length; i++) { var h = document.createElement("div"); h.className = "cal-cell cal-head"; h.textContent = days[i]; calGrid.appendChild(h); }
-    for (var j = 0; j < 4; j++) { var empty = document.createElement("div"); empty.className = "cal-cell cal-head"; calGrid.appendChild(empty); }
-    for (var d = 1; d <= 31; d++) { var cell = document.createElement("div"); cell.className = "cal-cell" + (d === 7 ? " cal-target" : ""); cell.textContent = d; calGrid.appendChild(cell); }
+    try {
+      var calGrid = document.getElementById("cal-grid");
+      var days = ["Sn", "Sl", "Rb", "Km", "Jm", "Sb", "Mg"];
+      for (var i = 0; i < days.length; i++) { var h = document.createElement("div"); h.className = "cal-cell cal-head"; h.textContent = days[i]; calGrid.appendChild(h); }
+      for (var j = 0; j < 4; j++) { var empty = document.createElement("div"); empty.className = "cal-cell cal-head"; calGrid.appendChild(empty); }
+      for (var d = 1; d <= 31; d++) { var cell = document.createElement("div"); cell.className = "cal-cell" + (d === 7 ? " cal-target" : ""); cell.textContent = d; calGrid.appendChild(cell); }
+    } catch (e) {}
 
     var canvas = document.getElementById("gameCanvas");
-    var ctx = canvas.getContext("2d");
+    var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
     var moveDir = 0, score = 0, maxHeight = 0, gameRunning = false, rafId = null;
-    var bestScore = Number(localStorage.getItem("ilham_best_jumper") || 0);
+    var bestScore = 0;
+    try { bestScore = Number(localStorage.getItem("ilham_best_jumper") || 0); } catch (e) {}
     document.getElementById("best-score").textContent = bestScore;
     var player = { x: 180, y: 240, vy: -7.5, r: 16 };
     var platforms = [], pickups = [];
 
     function resetGame() {
+      if (!canvas) return;
       score = 0; maxHeight = 0;
       player = { x: canvas.width / 2, y: 240, vy: -7.5, r: 16 };
       platforms = []; pickups = [];
@@ -329,7 +338,7 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat" dan bahagia selalu, tetap ja
     }
 
     function loop() {
-      if (!gameRunning) return;
+      if (!gameRunning || !ctx) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       player.x += moveDir * 4.4;
       if (player.x < -16) player.x = canvas.width + 16;
@@ -377,13 +386,18 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat" dan bahagia selalu, tetap ja
         gameRunning = false; cancelAnimationFrame(rafId);
         document.getElementById("start-game-btn").disabled = false;
         document.getElementById("start-game-btn").textContent = "Main Lagi 🚀";
-        if (score > bestScore) { bestScore = score; localStorage.setItem("ilham_best_jumper", bestScore); document.getElementById("best-score").textContent = bestScore; }
+        if (score > bestScore) {
+          bestScore = score;
+          try { localStorage.setItem("ilham_best_jumper", bestScore); } catch (e) {}
+          document.getElementById("best-score").textContent = bestScore;
+        }
         document.getElementById("game-result").textContent = "Game over! Skor: " + score; return;
       }
       rafId = requestAnimationFrame(loop);
     }
 
     function mulaiGame() {
+      if (!ctx) return;
       cancelAnimationFrame(rafId); resetGame(); gameRunning = true;
       document.getElementById("start-game-btn").disabled = true;
       document.getElementById("start-game-btn").textContent = "Sedang Meluncur...";
@@ -391,10 +405,12 @@ sekali lagi selamat ulang tahunnnn sayanggg, sehat" dan bahagia selalu, tetap ja
     }
 
     var lBtn = document.getElementById("left-btn"), rBtn = document.getElementById("right-btn");
-    lBtn.onpointerdown = function () { moveDir = -1; };
-    lBtn.onpointerup = lBtn.onpointerleave = function () { moveDir = 0; };
-    rBtn.onpointerdown = function () { moveDir = 1; };
-    rBtn.onpointerup = rBtn.onpointerleave = function () { moveDir = 0; };
+    if (lBtn && rBtn) {
+      lBtn.onpointerdown = function () { moveDir = -1; };
+      lBtn.onpointerup = lBtn.onpointerleave = function () { moveDir = 0; };
+      rBtn.onpointerdown = function () { moveDir = 1; };
+      rBtn.onpointerup = rBtn.onpointerleave = function () { moveDir = 0; };
+    }
     resetGame();
   </script>
 </body>
