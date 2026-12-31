@@ -401,6 +401,176 @@
 
         <section id="sec-msg" class="section">
           <h2 class="section-title">Surat Panjang dari Araa</h2>
-          <div class="letter">sayanggggggg, selamat ulang tahunnnn cintakuuu, manusia favorit akuuu 🤍🎂 panjang umurr yaaa sayanggg, semoga di usia barumu ini kamu selalu diberikan kesehatan, kebahagiaan, ketenangan, dan banyak hal baik yang datang ke hidup kamuuu.
+          <div class="letter">sayanggggggg, selamat ulang tahunnnn cintakuuu, manusia favorit araaaaaa 🤍🎂 panjang umurr yaaa sayanggg, semoga di usia ilham yangg baru ini,ilham selalu diberikan kesehatan, kebahagiaan, ketenangan, dan banyak hal baik yang datang ke hidup kamuu yaa.
 
-aku happy bangettt karena di angka baru usia kamu ini aku masih ada di samping kamu, masih bisa nemenin kamu, dan semoga
+araa happy bangettt tauu soalnyaa dii usia ilham yang baruu ini araa masih ada di samping ilham, masih bisa nemenin ilhamm, dan semoga araa bisa terus bareng sama ilhamm di usia-usia berikutnyaaaa. araa nggak tahu nanti perjalanan kita bakal gimanaa , tapi selama masih diberi kesempatan, araa selalu berusaha ada buat ilhamm dann terus dukungg ilhamm.
+
+jangan terlalu sering maksainn dirii ya sayangg, jangan lupa makan dan istirahat yang cukup. semoga semua impian yang ilhamm usahainn satu per satu bisa tercapai, dan rezeki ilham dilancarkan. makasih ya sudah hadir di hidup araa, udaa sabarr banget sama araa yang banyak tingkahh hehe... araa bersyukur banget bisa kenalll sama ilhamm.
+
+sekali lagi selamat ulang tahunnnn sayanggg, sehat" dan bahagia selalu, tetap jadi ilhamm yang araa kenal . araa sayanggg banget sama ilham, dan semoga di setiap ulang tahun ilhamm berikutnya nantii, araa masih bisaa jadi orang yang bakalan bilang: “selamat ulang tahun, sayanggg, aku masih di sini dan aku masih memilih kamu.” 🤍🌷💖</div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SANDI_BENAR = "230526";
+    const TARGET = new Date("2027-01-07T00:00:00").getTime();
+
+    const envelopeScreen = document.getElementById("envelope-screen");
+    const openEnvelopeBtn = document.getElementById("open-envelope-btn");
+    const lockScreen = document.getElementById("lock-screen");
+    const mainContent = document.getElementById("main-content");
+    const input = document.getElementById("pass-input");
+    const btn = document.getElementById("unlock-btn");
+    const hintBtn = document.getElementById("hint-btn");
+    const err = document.getElementById("error-msg");
+    const hintMsg = document.getElementById("hint-msg");
+
+    const roasts = [
+      "Eits salah! Ngaku, kamu bukan orangnya ya?",
+      "Hampir bener... bohong deng, jauh banget.",
+      "Coba ingat tanggal penting, jangan asal pencet 🙃",
+      "Satpam bilang: balik kanan, masukin sandi yang bener!",
+      "Waduh, PIN ATM kamu aja kali yang dimasukin?"
+    ];
+    const hints = [
+      "Petunjuk: 6 angka, bukan tanggal jadian sama mantan.",
+      "Petunjuk: tanya Araa sambil kasih es krim.",
+      "Petunjuk: 23... 05... lanjutin sendiri dong bos."
+    ];
+    let roastIdx = 0;
+    let hintIdx = 0;
+
+    function beep(freq = 520, duration = 0.08) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = freq;
+        gain.gain.value = 0.06;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    openEnvelopeBtn.addEventListener("click", () => {
+      beep(660, 0.1);
+      envelopeScreen.classList.add("hidden");
+      lockScreen.classList.remove("hidden");
+      input.focus();
+    });
+
+    hintBtn.addEventListener("click", () => {
+      hintMsg.textContent = hints[hintIdx % hints.length];
+      hintIdx += 1;
+    });
+
+    function cekSandi() {
+      if (input.value.trim() === SANDI_BENAR) {
+        beep(780, 0.14);
+        lockScreen.classList.add("hidden");
+        mainContent.classList.remove("hidden");
+      } else {
+        beep(210, 0.14);
+        err.textContent = roasts[roastIdx % roasts.length];
+        roastIdx += 1;
+        lockScreen.classList.remove("shake");
+        void lockScreen.offsetWidth;
+        lockScreen.classList.add("shake");
+      }
+    }
+    btn.addEventListener("click", cekSandi);
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") cekSandi(); });
+
+    function updateCountdown() {
+      const diff = TARGET - Date.now();
+      const el = document.getElementById("countdown");
+      if (diff <= 0) {
+        el.textContent = "Hari ini 7 Januari 2027 — waktunya rayain & tagih traktiran!";
+        return;
+      }
+      const hari = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const jam = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const menit = Math.floor((diff / (1000 * 60)) % 60);
+      el.textContent = `Menuju 7 Jan 2027: ${hari} hari ${jam} jam ${menit} menit (sabar ya bos)`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
+
+    // Cake
+    let cakeStep = 0;
+    const cakeEmoji = document.getElementById("cake-emoji");
+    const cakeText = document.getElementById("cake-text");
+    const cakeBtn = document.getElementById("cake-btn");
+    const crumbBtn = document.getElementById("crumb-btn");
+    const crumbMsg = document.getElementById("crumb-msg");
+    const crumbLines = [
+      "Terdeteksi 14 remahan di selimut. Kasus ditutup.",
+      "Aman, tapi kucing tetangga mulai melirik.",
+      "Araa sudah mengamankan 1 potong paling tengah."
+    ];
+    let crumbIdx = 0;
+
+    cakeBtn.addEventListener("click", () => {
+      cakeStep = (cakeStep + 1) % 3;
+      cakeEmoji.classList.add("pop");
+      beep(620 + cakeStep * 120, 0.09);
+      setTimeout(() => cakeEmoji.classList.remove("pop"), 260);
+      if (cakeStep === 1) {
+        cakeEmoji.textContent = "💨🎂✨";
+        cakeText.textContent = "Fuuuh! Lilin padam, asapnya wangi banget.";
+        cakeBtn.textContent = "Potong Kue (Awas Remahan)";
+      } else if (cakeStep === 2) {
+        cakeEmoji.textContent = "🍰🥂💙";
+        cakeText.textContent = "Potongan paling gede buat kamu, sisanya buat Araa.";
+        cakeBtn.textContent = "Sulap Lilin Lagi";
+      } else {
+        cakeEmoji.textContent = "🎂🕯️";
+        cakeText.textContent = "Make a wish dulu (jangan minta saldo tak terbatas, nanti aku bangkrut).";
+        cakeBtn.textContent = "Tiup Lilin";
+      }
+    });
+
+    crumbBtn.addEventListener("click", () => {
+      crumbMsg.textContent = crumbLines[crumbIdx % crumbLines.length];
+      crumbIdx += 1;
+    });
+
+    // Calendar Jan 2027 (Jan 1, 2027 is Friday -> 4 empty cells before Friday in Mon-Sun grid)
+    const calGrid = document.getElementById("cal-grid");
+    ["Sn", "Sl", "Rb", "Km", "Jm", "Sb", "Mg"].forEach((d) => {
+      const el = document.createElement("div");
+      el.className = "cal-cell cal-head";
+      el.textContent = d;
+      calGrid.appendChild(el);
+    });
+    for (let i = 0; i < 4; i++) {
+      const empty = document.createElement("div");
+      empty.className = "cal-cell cal-head";
+      calGrid.appendChild(empty);
+    }
+    for (let day = 1; day <= 31; day++) {
+      const el = document.createElement("div");
+      el.className = "cal-cell" + (day === 7 ? " cal-target" : "");
+      el.textContent = day;
+      calGrid.appendChild(el);
+    }
+
+    // Mini Game: Jumper Langit
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const scoreEl = document.getElementById("score");
+    const heightEl = document.getElementById("height");
+    const bestEl = document.getElementById("best-score");
+    const leftBtn = document.getElementById("left-btn");
+    const rightBtn = document.getElementById("right-btn");
+    const startGameBtn = document.getElementById("start-game-btn");
+    const resultEl = document.getElementById("game-result");
+
+    let bestScore = Number(localStorage.getItem("ilham_best_jumper") ||
