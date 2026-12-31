@@ -16,22 +16,22 @@
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      padding: 20px;
+      padding: 18px;
     }
     .card {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       background: #ffffff;
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 22px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 12px 32px rgba(225, 29, 99, 0.12);
       text-align: center;
     }
     input, button {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      font-size: 16px;
+      font-size: 15px;
       margin-top: 10px;
     }
     input {
@@ -55,21 +55,105 @@
     .hidden { display: none; }
     .photo {
       width: 100%;
-      max-height: 360px;
+      max-height: 320px;
       object-fit: cover;
-      border-radius: 14px;
+      border-radius: 16px;
       margin: 12px 0;
     }
     .countdown {
       background: #fff0f5;
       padding: 12px;
-      border-radius: 12px;
+      border-radius: 14px;
       font-weight: 600;
       margin: 12px 0;
+      font-size: 14px;
     }
     audio {
       width: 100%;
       margin-top: 10px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 14px 0 10px;
+    }
+    .tab-btn {
+      margin: 0;
+      padding: 9px 6px;
+      font-size: 12px;
+      border-radius: 10px;
+      background: #fce7f3;
+      color: #9d174d;
+    }
+    .tab-btn.active {
+      background: #e11d63;
+      color: #fff;
+    }
+    .box {
+      background: #fff8fb;
+      border: 1px solid #fbcfe8;
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 8px;
+    }
+    .cake {
+      font-size: 64px;
+      line-height: 1.1;
+      margin: 6px 0 10px;
+      transition: transform 0.25s ease;
+    }
+    .cake.pop { transform: scale(1.12); }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    .cal-cell {
+      padding: 7px 0;
+      border-radius: 8px;
+      background: #fff;
+      color: #4b5563;
+    }
+    .cal-head {
+      font-weight: 700;
+      background: transparent;
+      color: #9d174d;
+    }
+    .cal-target {
+      background: #e11d63;
+      color: #fff;
+      font-weight: 700;
+    }
+    .arena {
+      position: relative;
+      height: 190px;
+      background: #fff;
+      border: 1px dashed #f472b6;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .heart-btn {
+      position: absolute;
+      width: 46px;
+      height: 46px;
+      margin: 0;
+      padding: 0;
+      border-radius: 999px;
+      background: #ffe4ee;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .letter {
+      text-align: left;
+      line-height: 1.7;
+      font-size: 14px;
+      white-space: pre-line;
     }
   </style>
 </head>
@@ -87,10 +171,47 @@
       <h1>Happy Birthday, Ilham</h1>
       <img src="foto1.jpg" alt="Foto Ilham dan Araa" class="photo" />
       <div id="countdown" class="countdown">Memuat hitung mundur...</div>
-      <p>Semoga makin bahagia dan semua hal baik selalu nyampe ke kamu.</p>
       <audio controls preload="metadata">
         <source src="lagu.mp3" type="audio/mpeg" />
       </audio>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="cake">Kue</button>
+        <button type="button" class="tab-btn" data-tab="cal">Kalender</button>
+        <button type="button" class="tab-btn" data-tab="game">Game</button>
+        <button type="button" class="tab-btn" data-tab="msg">Pesan</button>
+      </div>
+
+      <div id="tab-cake" class="box">
+        <div id="cake-emoji" class="cake">🎂🕯️</div>
+        <p id="cake-text">Tekan tombol di bawah buat tiup lilin &amp; potong kue.</p>
+        <button id="cake-btn" type="button">Tiup Lilin</button>
+      </div>
+
+      <div id="tab-cal" class="box hidden">
+        <strong>Januari 2027</strong>
+        <div class="cal-grid" id="cal-grid"></div>
+        <p style="font-size:12px;margin:10px 0 0;">Tanggal <strong>7</strong> ditandai khusus buat kamu.</p>
+      </div>
+
+      <div id="tab-game" class="box hidden">
+        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;">
+          <span>Tangkap Hati: <span id="score">0</span>/5</span>
+          <span id="game-status">Siap main</span>
+        </div>
+        <div class="arena" id="arena"></div>
+        <button id="start-game-btn" type="button">Mulai Game</button>
+      </div>
+
+      <div id="tab-msg" class="box hidden">
+        <div class="letter">sayanggggggg, selamat ulang tahunnnn cintakuuu, manusia favorit akuuu 🤍🎂 panjang umurr yaaa sayanggg, semoga di usia barumu ini kamu selalu diberikan kesehatan, kebahagiaan, ketenangan, dan banyak hal baik yang datang ke hidup kamuuu.
+
+aku happy bangettt karena di angka baru usia kamu ini aku masih ada di samping kamu, masih bisa nemenin kamu, dan semoga aku bisa terus membersamai kamu di usia-usia berikutnyaaaa. aku nggak tahu nanti perjalanan kita akan seperti apa, tapi selama masih diberi kesempatan, aku akan selalu berusaha ada buat kamuuu—mendukung kamu, dengerin keluh kesah kamu, dan nemenin kamu di saat senang maupun saat lagi capek dan berat.
+
+jangan terlalu sering memaksakan diri ya sayang, jangan lupa makan dan istirahat yang cukup. semoga semua impian yang sedang kamu usahakan satu per satu bisa tercapai, langkah kamu selalu dimudahkan, dan rezeki kamu dilancarkan. makasih ya sudah hadir di hidup aku dan ngasih banyak banget tawa serta rasa nyaman. aku bersyukur banget bisa mengenal kamu.
+
+sekali lagi selamat ulang tahunnnn sayanggg, sehat dan bahagia selalu, tetap jadi kamu yang aku kenal dan aku banggakan. aku sayanggg banget sama kamu, dan semoga di setiap ulang tahun kamu berikutnya, aku masih jadi orang yang bisa bilang: “selamat ulang tahun, sayanggg, aku masih di sini dan aku masih memilih kamu.” 🤍🌷💖</div>
+      </div>
     </div>
   </div>
 
@@ -112,15 +233,11 @@
         err.textContent = "Sandinya belum tepat, coba lagi ya.";
       }
     }
-
     btn.addEventListener("click", cekSandi);
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") cekSandi();
-    });
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") cekSandi(); });
 
     function updateCountdown() {
-      const now = Date.now();
-      const diff = TARGET - now;
+      const diff = TARGET - Date.now();
       const el = document.getElementById("countdown");
       if (diff <= 0) {
         el.textContent = "Hari ini 7 Januari 2027 — waktunya rayain!";
@@ -133,6 +250,106 @@
     }
     updateCountdown();
     setInterval(updateCountdown, 60000);
+
+    // Tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    tabBtns.forEach((tb) => {
+      tb.addEventListener("click", () => {
+        tabBtns.forEach((x) => x.classList.remove("active"));
+        tb.classList.add("active");
+        ["cake", "cal", "game", "msg"].forEach((name) => {
+          document.getElementById("tab-" + name).classList.toggle("hidden", name !== tb.dataset.tab);
+        });
+      });
+    });
+
+    // Cake
+    let cakeStep = 0;
+    const cakeEmoji = document.getElementById("cake-emoji");
+    const cakeText = document.getElementById("cake-text");
+    const cakeBtn = document.getElementById("cake-btn");
+    cakeBtn.addEventListener("click", () => {
+      cakeStep = (cakeStep + 1) % 3;
+      cakeEmoji.classList.add("pop");
+      setTimeout(() => cakeEmoji.classList.remove("pop"), 260);
+      if (cakeStep === 1) {
+        cakeEmoji.textContent = "🎉🎂✨";
+        cakeText.textContent = "Lilinnya sudah mati! Sekarang potong kuenya.";
+        cakeBtn.textContent = "Potong Kue";
+      } else if (cakeStep === 2) {
+        cakeEmoji.textContent = "🍰🥂💖";
+        cakeText.textContent = "Selamat menikmati kuenya, Ilham!";
+        cakeBtn.textContent = "Pasang Lilin Lagi";
+      } else {
+        cakeEmoji.textContent = "🎂🕯️";
+        cakeText.textContent = "Tekan tombol di bawah buat tiup lilin & potong kue.";
+        cakeBtn.textContent = "Tiup Lilin";
+      }
+    });
+
+    // Calendar Jan 2027 (Jan 1, 2027 is Friday -> 4 empty cells before Friday in Mon-Sun grid)
+    const calGrid = document.getElementById("cal-grid");
+    const days = ["Sn", "Sl", "Rb", "Km", "Jm", "Sb", "Mg"];
+    days.forEach((d) => {
+      const el = document.createElement("div");
+      el.className = "cal-cell cal-head";
+      el.textContent = d;
+      calGrid.appendChild(el);
+    });
+    for (let i = 0; i < 4; i++) {
+      const empty = document.createElement("div");
+      empty.className = "cal-cell cal-head";
+      calGrid.appendChild(empty);
+    }
+    for (let day = 1; day <= 31; day++) {
+      const el = document.createElement("div");
+      el.className = "cal-cell" + (day === 7 ? " cal-target" : "");
+      el.textContent = day;
+      calGrid.appendChild(el);
+    }
+
+    // Mini game
+    const arena = document.getElementById("arena");
+    const scoreEl = document.getElementById("score");
+    const statusEl = document.getElementById("game-status");
+    const startBtn = document.getElementById("start-game-btn");
+    let score = 0;
+    let gameTimer = null;
+
+    function spawnHeart() {
+      arena.innerHTML = "";
+      const hb = document.createElement("button");
+      hb.type = "button";
+      hb.className = "heart-btn";
+      hb.textContent = "💖";
+      const maxX = Math.max(0, arena.clientWidth - 52);
+      const maxY = Math.max(0, arena.clientHeight - 52);
+      hb.style.left = Math.floor(Math.random() * maxX) + "px";
+      hb.style.top = Math.floor(Math.random() * maxY) + "px";
+      hb.addEventListener("click", () => {
+        score += 1;
+        scoreEl.textContent = score;
+        if (score >= 5) {
+          clearInterval(gameTimer);
+          arena.innerHTML = "<div style='padding-top:70px;font-weight:700;color:#e11d63;'>Menang! Kamu dapat bonus peluk 🎉</div>";
+          statusEl.textContent = "Selesai";
+          startBtn.textContent = "Main Lagi";
+        } else {
+          spawnHeart();
+        }
+      });
+      arena.appendChild(hb);
+    }
+
+    startBtn.addEventListener("click", () => {
+      score = 0;
+      scoreEl.textContent = "0";
+      statusEl.textContent = "Tangkap 5 hati!";
+      startBtn.textContent = "Ulangi";
+      clearInterval(gameTimer);
+      spawnHeart();
+      gameTimer = setInterval(spawnHeart, 1300);
+    });
   </script>
 </body>
-</html>
+</html> 
