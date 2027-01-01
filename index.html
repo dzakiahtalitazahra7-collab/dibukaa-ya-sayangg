@@ -83,10 +83,10 @@
     }
     .script-greeting { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 26px; color: var(--blue-dark); margin: 4px 0 8px; }
 
-    /* Amplop + Dewa Panah */
+    /* Amplop Ngambang + Dewa Panah */
     .envelope-stage {
       position: relative;
-      height: 150px;
+      height: 158px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -109,7 +109,7 @@
     .arrow-svg {
       position: absolute;
       left: 84px;
-      top: 56px;
+      top: 60px;
       width: 72px;
       height: 28px;
       opacity: 0;
@@ -122,7 +122,7 @@
       margin-left: 52px;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.35s ease;
+      animation: envelopeFloat 2.7s ease-in-out infinite;
     }
     .opening .cupid-svg {
       animation: cupidAim 0.45s ease forwards;
@@ -131,7 +131,11 @@
       animation: arrowShoot 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .opening .envelope-box {
-      animation: envelopeHit 0.7s ease forwards;
+      animation: envelopeHit 0.72s ease forwards;
+    }
+    @keyframes envelopeFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-9px) rotate(2.5deg); }
     }
     @keyframes cupidFloat {
       0%, 100% { transform: translateY(0px); }
@@ -148,10 +152,10 @@
       100% { opacity: 0; transform: translate(145px, 8px) rotate(4deg); }
     }
     @keyframes envelopeHit {
-      0% { transform: scale(1) rotate(0deg); }
-      45% { transform: scale(1.04) rotate(0deg); }
-      65% { transform: scale(1.16) rotate(-7deg); }
-      100% { transform: scale(1.05) rotate(0deg); }
+      0% { transform: translateY(-4px) scale(1) rotate(0deg); }
+      45% { transform: translateY(-6px) scale(1.04) rotate(0deg); }
+      65% { transform: translateY(-10px) scale(1.16) rotate(-7deg); }
+      100% { transform: translateY(-4px) scale(1.05) rotate(0deg); }
     }
 
     .photo { width: 100%; max-height: 340px; object-fit: cover; border-radius: 18px; margin: 12px 0; border: 2px solid #bae6fd; }
@@ -188,27 +192,139 @@
       <div id="hint-msg" class="hint-box"></div>
     </div>
 
-    <!-- 2. AMPLOP INTERAKTIF + DEWA PANAH -->
+    <!-- 2. AMPLOP NGAMBANG + DEWA PANAH -->
     <div id="envelope-screen" class="card hidden">
       <div class="badge">SANDI DITERIMA • DIPANAH DULU</div>
       <div class="script-greeting">Buat Ilham 💙</div>
       <div id="envelope-stage" class="envelope-stage">
         <svg class="cupid-svg" viewBox="0 0 120 120" aria-hidden="true">
-          <!-- Sayap -->
           <path d="M24 62 C8 44, 10 26, 28 32 C34 34, 34 48, 30 58 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
           <path d="M28 70 C10 74, 12 92, 30 88 C36 86, 35 76, 32 70 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
-          <!-- Halo -->
           <ellipse cx="56" cy="24" rx="14" ry="4" fill="none" stroke="#f59e0b" stroke-width="3"/>
-          <!-- Kepala & Badan -->
           <circle cx="56" cy="40" r="13" fill="#fde68a" stroke="#0369a1" stroke-width="2.5"/>
           <circle cx="52" cy="39" r="1.8" fill="#0c2d48"/>
           <circle cx="61" cy="39" r="1.8" fill="#0c2d48"/>
           <path d="M53 45 Q56 48 60 45" fill="none" stroke="#0c2d48" stroke-width="2" stroke-linecap="round"/>
           <ellipse cx="56" cy="66" rx="14" ry="17" fill="#bae6fd" stroke="#0369a1" stroke-width="2.5"/>
-          <!-- Busur Panah -->
           <path d="M74 36 Q98 62 74 88" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
           <line x1="74" y1="36" x2="74" y2="88" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="3 2"/>
         </svg>
         <svg class="arrow-svg" viewBox="0 0 80 30" aria-hidden="true">
           <line x1="6" y1="15" x2="64" y2="15" stroke="#0369a1" stroke-width="3.5" stroke-linecap="round"/>
-          <polygon points="78,15 60
+          <polygon points="78,15 60,7 63,15 60,23" fill="#0284c7"/>
+          <path d="M12 15 L4 9 M12 15 L4 21" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div id="envelope-emoji" class="envelope-box" onclick="bukaAmplop()">✉️</div>
+      </div>
+      <p id="envelope-status">Tap amplop yang lagi ngambang atau tombol di bawah biar dipanah dulu.</p>
+      <button id="open-env-btn" type="button" onclick="bukaAmplop()">Panah &amp; Buka Amplop</button>
+    </div>
+
+    <!-- 3-7. KONTEN UTAMA -->
+    <div id="main-content" class="hidden">
+      <div class="stack">
+        <!-- 3. KALENDER + LAGU -->
+        <section id="sec-cal" class="section">
+          <h2 class="section-title">Kalender — Januari 2027</h2>
+          <div class="cal-grid" id="cal-grid"></div>
+          <p style="font-size:12.5px;margin-top:10px;">Tanggal <strong>7</strong> = <strong>HARI KERAMAT</strong> (tap tanggal 7 buat nyetel lagu).</p>
+          <div id="cal-music-box">
+            <audio id="bg-music" controls preload="metadata">
+              <source src="lagu1.mp3" type="audio/mpeg" />
+            </audio>
+            <div id="music-note" class="music-note"></div>
+          </div>
+        </section>
+
+        <!-- 4. FOTO & HITUNG MUNDUR -->
+        <div id="sec-hero" class="card">
+          <div class="badge">EDISI SPESIAL BIRU LANGIT</div>
+          <h1>Happy Birthday, My Favorite Person</h1>
+          <p>Awas jangan cuma liat fotonya doang, scroll sampe abis.</p>
+          <img src="foto1.jpg" alt="Foto bersama" class="photo" />
+          <div id="countdown" class="countdown">Memuat hitung mundur...</div>
+        </div>
+
+        <!-- 5. KUE ANTI-DIET -->
+        <section id="sec-cake" class="section">
+          <h2 class="section-title">Kue Anti-Diet</h2>
+          <div id="cake-emoji" class="cake">🎂🕯️</div>
+          <p id="cake-text">Make a wish dulu (jangan minta saldo tak terbatas, nanti aku bangkrut).</p>
+          <button id="cake-btn" type="button" onclick="gantiKue()">Tiup Lilin</button>
+          <button type="button" class="ghost" onclick="cekRemahan()">Cek Remahan Kasur</button>
+          <p id="crumb-msg" class="hint-box"></p>
+        </section>
+
+        <!-- 6. MINI GAME -->
+        <section id="sec-game" class="section">
+          <h2 class="section-title">Mini Game: Jumper Langit 🚀</h2>
+          <p style="font-size:12.5px;">Pakai tombol kiri-kanan buat lompat ke awan! Ambil 💙 (+5) &amp; 🎂 (+10), hindari 🌧️ &amp; jatuh!</p>
+          <div class="hud">
+            <div>Skor: <span id="score">0</span></div>
+            <div>Tinggi: <span id="height">0</span>m</div>
+            <div>Best: <span id="best-score">0</span></div>
+          </div>
+          <div class="canvas-container">
+            <canvas id="gameCanvas" width="360" height="320"></canvas>
+          </div>
+          <div class="game-controls">
+            <button id="left-btn" type="button" class="ghost">← Kiri</button>
+            <button id="right-btn" type="button" class="ghost">Kanan →</button>
+          </div>
+          <button id="start-game-btn" type="button" onclick="mulaiGame()">Mulai Petualangan</button>
+          <p id="game-result" style="font-size:13.5px;font-weight:800;color:#0369a1;margin-top:8px;"></p>
+        </section>
+
+        <!-- 7. SURAT PALING TERAKHIR -->
+        <section id="sec-msg" class="section">
+          <h2 class="section-title">Surat Panjang dari Araa</h2>
+          <div class="letter">sayanggggggg, selamat ulang tahunnnn cintakuuu, manusia favorit araaaaaa 🤍🎂 panjang umurr yaaa sayanggg, semoga di usia ilham yangg baru ini,ilham selalu diberikan kesehatan, kebahagiaan, ketenangan, dan banyak hal baik yang datang ke hidup kamuu yaa.
+
+araa happy bangettt tauu soalnyaa dii usia ilham yang baruu ini araa masih ada di samping ilham, masih bisa nemenin ilhamm, dan semoga araa bisa terus bareng sama ilhamm di usia-usia berikutnyaaaa. araa nggak tahu nanti perjalanan kita bakal gimanaa , tapi selama masih diberi kesempatan, araa selalu berusaha ada buat ilhamm dann terus dukungg ilhamm.
+
+jangan terlalu sering maksainn dirii ya sayangg, jangan lupa makan dan istirahat yang cukup. semoga semua impian yang ilhamm usahainn satu per satu bisa tercapai, dan rezeki ilham dilancarkan. makasih ya sudah hadir di hidup araa, udaa sabarr banget sama araa yang banyak tingkahh hehe... araa bersyukur banget bisa kenalll sama ilhamm.
+
+sekali lagi selamat ulang tahunnnn sayanggg, sehat" dan bahagia selalu, tetap jadi ilhamm yang araa kenal . araa sayanggg banget sama ilham, dan semoga di setiap ulang tahun ilhamm berikutnya nantii, araa masih bisaa jadi orang yang bakalan bilang: “selamat ulang tahun, sayanggg, aku masih di sini dan aku masih memilih kamu.” 🤍🌷💖</div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var SANDI_BENAR = "230526";
+    var roastIdx = 0, hintIdx = 0, openingEnv = false;
+    var roasts = [
+      "Eits salah! Ngaku, kamu bukan orangnya ya?",
+      "Hampir bener... bohong deng, jauh banget.",
+      "Coba ingat tanggal penting, jangan asal pencet 🙃",
+      "Satpam bilang: balik kanan, masukin sandi yang bener!"
+    ];
+    var hints = [
+      "Petunjuk: 6 angka, bukan tanggal jadian sama mantan.",
+      "Petunjuk: tanya Araa sambil kasih es krim.",
+      "Petunjuk: 23... 05... lanjutin sendiri dong bos."
+    ];
+
+    function tampilHint() {
+      var el = document.getElementById("hint-msg");
+      if (el) { el.textContent = hints[hintIdx % hints.length]; hintIdx++; }
+    }
+
+    function setelLaguDiTanggal(fromTap) {
+      var audio = document.getElementById("bg-music");
+      var note = document.getElementById("music-note");
+      if (!audio) return;
+      audio.play().then(function () {
+        if (note) note.textContent = "🎶 Lagu lagi diputar di tanggal 7 Januari.";
+      }).catch(function () {
+        if (note) {
+          note.textContent = fromTap
+            ? "Tap tombol play di atas buat mulai lagunya."
+            : "Tap tanggal 7 atau tombol play di atas buat mulai lagu.";
+        }
+      });
+    }
+
+    function cekSandi() {
+      var input = document.getElementById("pass-input");
+      var err = document
